@@ -17,6 +17,8 @@ The objective is fixed. The final model should achieve ≥90% task success on pr
 
 Existing SQL development probes passed native and browser execution checks and an outer-host isolation check. These are candidate-specific measurements. No task has demonstrated the model quality or browser inference targets yet. [SQL evidence](docs/sql-slm-mvp-smoke.json)
 
+Hosted API latency is also unmeasured. The Alibaba test is waiting for the published secret and network settings to become active in a running environment. [Current state and next session](docs/current-state.md)
+
 The initial investigation targets two weeks and <US$20 in GPU compute, with teacher, review and delivery costs recorded separately. The repository retains its existing name while its task scope remains flexible.
 
 [Case reference](docs/local-specialist-reference.md) · [Project history](HISTORY.md)
