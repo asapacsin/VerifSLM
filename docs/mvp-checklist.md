@@ -70,3 +70,12 @@ Use the [specification](specs/distilled-local-specialist.md) to choose a suitabl
 - [x] Twenty fixed SQL probes matched Python DuckDB and Chromium DuckDB-WASM. Warm SQL median was 1.6 ms, with p95 values of 5.1 and 10.1 ms across two runs.
 
 The [saved evidence](sql-slm-mvp-smoke.json) establishes SQL execution feasibility only. Task selection, teacher quality, trained-model success and browser inference latency remain unmeasured.
+
+## Direction check evidence (2026-12-26)
+
+- [x] Audited the spec, checklist, Pathion primary source (`davidamosledbetter.com/portfolio/pathion`), HuggingFace 0.5B–0.8B student revisions, and `@mlc-ai/web-llm@0.2.89` / ONNX 4-bit artifact sizes and cold-load budgets.
+- [x] Ran 50-case `E0` base-student development pilots (`onnx-community/Qwen3-0.6B-ONNX`, `79346d370dfa`, `cpu-int4-kld-block-128`, greedy, `enable_thinking=False`) across Structured Extraction (`1/50` strict clean JSON, `55/250` field accuracy; 4-field minified gold median `44` / p95 `62` tokens), Context-Grounded QA (`17/50` strict EM, `1/25` answerable EM), and Text-to-SQL (`12/50` EX: `6/20` clean shop, `0/10` legacy shop, `6/20` cross-schema), plus a 50-case `mbpp` prompt-token audit and 26/26 verifier boundary stress tests.
+- [x] Built the dev-only [E0 manifest](e0-pilot-manifest.json), [teacher pilot runner](../scripts/run_e0_teacher.py), and standalone Apple M2 [WebGPU smoke harness](webgpu-smoke.html).
+
+See [direction-check.md](direction-check.md) and [e0-direction-check.json](e0-direction-check.json). Independent teacher E0 accuracy (no API key in VM) and actual Apple M2 Chrome/Safari WebGPU base completion (no GPU in Linux VM) remain unrun and block checking off Section 1.
+
