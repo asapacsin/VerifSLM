@@ -1,24 +1,22 @@
-# Local specialist MVP
+# pt-agent-llm
 
-Build a small distilled model that answers a useful class of questions accurately and quickly in the browser. The question type is flexible. Educational hints, structured extraction, context-grounded answers and SQL are candidates. Select a task using data feasibility, trustworthy evaluation and browser performance.
+Following the Hugging Face [Training Agents Course](https://huggingface.co/learn/training-agents-course/unit0/introduction) as the model post-training pipeline.
 
-The objective is fixed. The final model should achieve ≥90% task success on primary and challenge sets, stay within three percentage points of teacher success on the primary set, and return complete answers with warm median ≤2 seconds and p95 ≤3 seconds on the reference device. These are targets awaiting measurements.
+## Pipeline roadmap (Units 0–7)
 
-[Technical specification](docs/specs/distilled-local-specialist.md) · [Checklist](docs/mvp-checklist.md) · [Resources](docs/mvp-resources.md) · [Experiments](EXPERIMENTS.md)
+| Unit | Topic | Focus |
+| --- | --- | --- |
+| 0 | Welcome & setup | Onboarding, HF Jobs CPU smoke check |
+| 1 | Foundations | Reading agent traces, evaluating base `Qwen/Qwen3-1.7B` on Python code-execution tasks |
+| 2 | SFT on agent traces | Supervised fine-tuning from teacher traces (LoRA / full) |
+| 3 | Distillation | On-policy distillation from a teacher |
+| 4 | RL with GRPO | Outcome-scored GRPO and Fundamentals certificate evaluation (held-out MBPP) |
+| 5 | RL environments | Multi-turn GRPO over data-analysis episodes |
+| 6 | Harnesses & scale | Async GRPO with per-rollout sandboxes through a real agent harness |
+| 7 | Final project | Train `Qwen/Qwen3.5-2B` on data-analysis tasks for Final certificate evaluation |
 
-## Approach
+## Repository pointers
 
-1. Pilot candidate tasks and freeze the selected capability, output contract and quality measure. Use reviewed rubrics for prose and reliable verifiers for executable or structured answers.
-2. Distill strong teacher answers into a 0.5B–0.8B student using response-only SFT. Improve weak skills with additional verified examples. Apply GRPO when its reward is reliable and useful.
-3. Optimize direct output, 4-bit weights, prompt length, prefill, decode and GPU transfers. Test quality and complete-response latency together.
-4. Compare hosted and local quality, speed and cost per correct useful answer. Keep scoring references private and isolate executable outputs against reward hacking.
-
-## Current progress
-
-Existing SQL development probes passed native and browser execution checks and an outer-host isolation check. These are candidate-specific measurements. No task has demonstrated the model quality or browser inference targets yet. [SQL evidence](docs/sql-slm-mvp-smoke.json)
-
-Hosted API latency is also unmeasured. The Alibaba test is waiting for the published secret and network settings to become active in a running environment. [Current state and next session](docs/current-state.md)
-
-The initial investigation targets two weeks and <US$20 in GPU compute, with teacher, review and delivery costs recorded separately. The repository retains its existing name while its task scope remains flexible.
-
-[Case reference](docs/local-specialist-reference.md) · [Project history](HISTORY.md)
+- [Project direction](AGENTS.md)
+- [Experiment log](EXPERIMENTS.md)
+- [Project history](HISTORY.md) (prior hotel tool-calling, Macau research, and distilled browser specialist work preserved in Git)

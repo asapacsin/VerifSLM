@@ -1,7 +1,7 @@
 # Project direction
 
-Build a distilled local specialist that preserves task quality while achieving very low browser latency. The task and question format are flexible. SQL is one candidate with existing development probes.
+Follow the Hugging Face [Training Agents Course](https://huggingface.co/learn/training-agents-course/unit0/introduction) for the model post-training pipeline (Units 0–7: foundations and evaluation, SFT on agent traces, distillation, GRPO, multi-turn RL environments, async harness training, and the final project).
 
-Use the [technical specification](docs/specs/distilled-local-specialist.md), [checklist](docs/mvp-checklist.md) and [resources](docs/mvp-resources.md). Choose a task from feasibility evidence and freeze its quality measure before final evaluation. Report actual measurements separately from targets. Preserve accuracy and complete-response latency requirements together.
+Report actual measurements separately from course reference numbers or targets. Record completed runs, model revisions, datasets, metrics, and spend in [EXPERIMENTS.md](EXPERIMENTS.md).
 
-Use [project history](HISTORY.md) for prior directions and the existing hotel experiment harness.
+Use [HISTORY.md](HISTORY.md) for prior directions and the existing Python training/sandbox harness.
